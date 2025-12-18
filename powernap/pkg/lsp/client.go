@@ -14,8 +14,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/charmbracelet/x/powernap/pkg/lsp/protocol"
-	"github.com/charmbracelet/x/powernap/pkg/transport"
+	"github.com/elek/lspc/powernap/pkg/lsp/protocol"
+	"github.com/elek/lspc/powernap/pkg/transport"
 )
 
 // LSP method constants

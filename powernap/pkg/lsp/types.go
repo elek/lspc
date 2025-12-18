@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/charmbracelet/x/powernap/pkg/lsp/protocol"
-	"github.com/charmbracelet/x/powernap/pkg/transport"
+	"github.com/elek/lspc/powernap/pkg/lsp/protocol"
+	"github.com/elek/lspc/powernap/pkg/transport"
 )
 
 // OffsetEncoding represents the character encoding used for text document offsets.

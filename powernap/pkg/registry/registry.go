@@ -12,9 +12,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/charmbracelet/x/powernap/pkg/config"
-	"github.com/charmbracelet/x/powernap/pkg/lsp"
-	"github.com/charmbracelet/x/powernap/pkg/lsp/protocol"
+	"github.com/elek/lspc/powernap/pkg/config"
+	"github.com/elek/lspc/powernap/pkg/lsp"
+	"github.com/elek/lspc/powernap/pkg/lsp/protocol"
 )
 
 // Registry manages multiple language server instances.
