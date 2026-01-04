@@ -386,6 +386,44 @@ func (c *Client) RequestHover(ctx context.Context, uri string, position protocol
 	return &result, nil
 }
 
+func (c *Client) DocumentSymbols(ctx context.Context, path string) ([]protocol.DocumentSymbol, error) {
+	uri := protocol.URIFromPath(path)
+	req := protocol.DocumentSymbolParams{
+		TextDocument: protocol.TextDocumentIdentifier{
+			URI: uri,
+		},
+	}
+	var resp []protocol.DocumentSymbol
+	err := c.conn.Call(ctx, "textDocument/documentSymbol", req, &resp)
+	return resp, err
+}
+
+func (c *Client) CallHierarchyIncomingCalls(ctx context.Context, name string) ([]protocol.CallHierarchyIncomingCall, error) {
+	params := protocol.CallHierarchyIncomingCallsParams{
+		Item: protocol.CallHierarchyItem{
+			Name: name,
+			Kind: protocol.Method,
+		},
+	}
+
+	var result []protocol.CallHierarchyIncomingCall
+	err := c.conn.Call(ctx, "callHierarchy/incomingCalls", params, &result)
+	if err != nil {
+		return nil, fmt.Errorf("request failed: %w", err)
+	}
+	return result, nil
+}
+
+// Generic call
+func Call[REQ any, RESP any](ctx context.Context, c *Client, name string, rq REQ) (RESP, error) {
+	var result RESP
+	err := c.conn.Call(ctx, name, rq, &result)
+	if err != nil {
+		return result, fmt.Errorf("request failed: %w", err)
+	}
+	return result, nil
+}
+
 // FindReferences finds all references to the symbol at the given position.
 func (c *Client) FindReferences(ctx context.Context, filepath string, line, character int, includeDeclaration bool) ([]protocol.Location, error) {
 	uri := string(protocol.URIFromPath(filepath))
